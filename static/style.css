@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; background:#f7f7f7; }
+.container { max-width:800px; margin:30px auto; background:#fff; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.add-form { display:flex; gap:8px; margin-bottom:16px; }
+.add-form input { flex:1; padding:8px; }
+.add-form button { padding:8px 12px; }
+.tasks { list-style:none; padding:0; }
+.task { padding:8px; border-bottom:1px solid #eee; }
+.task.done { text-decoration:line-through; color:#888; }
