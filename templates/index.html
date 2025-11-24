@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+  <main>
+    <form action="/add" method="post" class="add-form">
+      <input name="title" placeholder="Nueva tarea" required>
+      <input name="description" placeholder="Descripción (opcional)">
+      <button type="submit">Añadir</button>
+    </form>
+
+    <ul class="tasks">
+      {% for t in tasks %}
+        <li class="task {% if t.done %}done{% endif %}">
+          <a href="/toggle/{{ t.id }}">[✓]</a>
+          <strong>{{ t.title }}</strong>
+          <p>{{ t.description }}</p>
+        </li>
+      {% else %}
+        <li>No hay tareas.</li>
+      {% endfor %}
+    </ul>
+  </main>
+{% endblock %}
