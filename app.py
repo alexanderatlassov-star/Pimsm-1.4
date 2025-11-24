@@ -58,6 +58,32 @@ def toggle(id):
         db.commit()
     return redirect(url_for('index'))
 
+
+@app.route('/api/tasks', methods=['GET'])
+def api_list_tasks():
+    db = get_db()
+    cur = db.execute('SELECT id, title, description, done, created_at FROM tasks ORDER BY id DESC')
+    rows = cur.fetchall()
+    tasks = [dict(r) for r in rows]
+    from flask import jsonify
+    return jsonify(tasks)
+
+
+@app.route('/api/tasks', methods=['POST'])
+def api_create_task():
+    from flask import jsonify
+    data = request.get_json() or {}
+    title = (data.get('title') or '').strip()
+    description = (data.get('description') or '').strip()
+    if not title:
+        return jsonify({'error': 'title required'}), 400
+    db = get_db()
+    cur = db.execute('INSERT INTO tasks (title, description, created_at) VALUES (?, ?, ?)',
+                    (title, description, datetime.utcnow().isoformat()))
+    db.commit()
+    task_id = cur.lastrowid
+    return jsonify({'id': task_id, 'title': title, 'description': description}), 201
+
 @app.teardown_appcontext
 def close_connection(exception):
     db = getattr(g, '_database', None)
